@@ -1,6 +1,6 @@
 # ARALTO
 
-A personal assistant that runs on your own machine. One memory, several models,
+A personal assistant that runs on your own machine or on a VPS. One memory, several models,
 and the option to make them argue before it answers.
 
 ARALTO is a small Python project (standard library only) that puts four things
@@ -36,6 +36,16 @@ route: debate (decision words (2))
   gamma: Checklist (gamma): 1) backup and restore once, 2) migrate a copy...
   judge: Decision: the panel (alpha, beta, gamma) converged on ...
 ```
+
+
+## Run it on a VPS
+
+ARALTO is plain Python with no dependencies, so it runs the same on any Linux VPS
+(Ubuntu, Debian and similar) as on a home computer. Copy the repository, point
+it at a model endpoint (a hosted API, or `llama.cpp`/Ollama on the same server),
+and start it as a service, for example with `systemd`. Keep the HTTP page on
+`127.0.0.1` and reach it through an SSH tunnel or a reverse proxy with HTTPS,
+so it is never open to the internet without protection.
 
 ## How a message is answered
 
