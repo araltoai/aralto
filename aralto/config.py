@@ -48,7 +48,7 @@ DEFAULTS: dict[str, Any] = {
     "calendar_ics": "~/.aralto/calendar.ics",
     "email": {"smtp_host": None, "imap_host": None, "user_env": "ARALTO_EMAIL_USER",
               "password_env": "ARALTO_EMAIL_PASSWORD"},
-    "media": {"whisper_cmd": None, "ffprobe": "ffprobe"},
+    "media": {"stt_cmd": None, "ffprobe": "ffprobe"},
     "voice": {"tts_cmd": None, "stt_cmd": None},
     "subagents": {"max_workers": 4},
 }

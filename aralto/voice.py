@@ -2,8 +2,8 @@
 
 No cloud, no keys. The commands are configuration, so any local engine works:
 
-    "voice": {"tts_cmd": "piper -m pt_BR-faber-medium.onnx -f {output}",
-              "stt_cmd": "whisper-cli -f {input} -otxt"}
+    "voice": {"tts_cmd": "my-tts --out {output}",
+              "stt_cmd": "my-stt --in {input}"}
 
 `available()` says what is missing instead of failing mid-conversation.
 """

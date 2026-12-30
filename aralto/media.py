@@ -3,7 +3,7 @@
 Three layers, cheapest first:
 
 1. metadata that needs nothing installed (size, PNG/JPEG dimensions);
-2. a local tool if it is there (`pdftotext`, `ffprobe`, a whisper command);
+2. a local tool if it is there (`pdftotext`, `ffprobe`, a speech-to-text command);
 3. a vision model, if one is configured, for images and video frames.
 
 `describe()` returns text, so the rest of the assistant treats a photo the same
@@ -120,7 +120,7 @@ def probe_video(path: str) -> str:
 
 
 def transcribe(path: str, config: Config) -> str:
-    """Speech to text with the configured local command (whisper.cpp, faster-whisper)."""
+    """Speech to text with the configured local command ."""
     template = config.media.get("stt_cmd") or config.voice.get("stt_cmd")
     if not template:
         return ""

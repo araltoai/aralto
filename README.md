@@ -101,7 +101,7 @@ What is different on Windows, and why:
   `dir` and `ver` work.
 * **Paths** are built with `pathlib` and `tempfile`, so the database lands in
   `%USERPROFILE%\.aralto\aralto.db` and nothing writes to a hard-coded `/tmp`.
-* **Optional tools stay optional**: `ffmpeg`, `ffprobe`, `pdftotext`, a whisper
+* **Optional tools stay optional**: `ffmpeg`, `ffprobe`, `pdftotext`, a speech-to-text
   build and the TTS/STT commands are used only if they are installed and
   configured. `adb` (Android platform-tools on `PATH`) is needed only for the
   `phone` tool.
@@ -119,9 +119,8 @@ The base above is what this repository contains. The author's own ARALTO runs
 on a Linux PC and adds a few pieces on top of it. They are described here, not
 published, and each one was tested before being listed:
 
-* **Brain:** NVIDIA's Nemotron 3 Ultra through the free NVIDIA API, answering
-  in about one second in Portuguese. If it fails, Nemotron 3 Nano Omni takes
-  over, and a local model is the last fallback.
+* **Brain:** free AI models, answering in about one second in Portuguese,
+  with automatic fallback to a second free model and then a local one.
 * **Internet search with tool calling:** the model itself decides when to
   search the web, search the news or read a page, and answers from the
   results.
@@ -131,15 +130,15 @@ published, and each one was tested before being listed:
 * **Web app for the iPhone:** full screen, respects the notch and the home bar
   (safe areas), Portuguese interface, sign-up closed to anyone but the owner.
 * **Attachments:** photos from the camera or gallery, PDFs and text files.
-  Images are read by Nemotron VL, with other free vision models as fallback.
-* **Voice notes:** recorded audio is transcribed with Whisper (via Groq) and
+  Images are read by a free image-reading model, with fallbacks.
+* **Voice notes:** recorded audio goes through speech-to-text and is
   answered like a text message.
 
 ## Roadmap
 
 Not ready yet, and not claimed as working:
 
-* live voice conversation (Gemini Live);
+* live voice conversation;
 * photos, audio and files sent through iMessage.
 
 ## How a message is answered
@@ -215,7 +214,7 @@ ollama serve            # then use http://127.0.0.1:11434/v1
 {
   "providers": [
     {"name": "alpha", "base_url": "http://127.0.0.1:8080/v1", "model": "local-model"},
-    {"name": "beta",  "base_url": "http://127.0.0.1:11434/v1", "model": "qwen2.5:7b"},
+    {"name": "beta",  "base_url": "http://127.0.0.1:11434/v1", "model": "local-model-2"},
     {"name": "gamma", "base_url": "http://127.0.0.1:8080/v1", "model": "local-model"},
     {"name": "judge", "base_url": "http://127.0.0.1:8080/v1", "model": "local-model"}
   ],
@@ -267,7 +266,7 @@ CLI, which is what makes it *one* memory instead of one per chat.
 
 `python3 -m aralto media foto.jpg` returns text for a photo, audio, video or
 document. It uses the cheapest layer that works: file metadata, then a local
-tool (`pdftotext`, `ffprobe`, a whisper command), then a vision model if
+tool (`pdftotext`, `ffprobe`, a speech-to-text command), then a vision model if
 `vision_provider` is set. Without those, it still says what the file is — it
 does not pretend to have seen it.
 
@@ -276,8 +275,8 @@ does not pretend to have seen it.
 Voice is configuration, not a dependency:
 
 ```jsonc
-{"voice": {"tts_cmd": "piper -m pt_BR-faber-medium.onnx -f {output}",
-           "stt_cmd": "whisper-cli -f {input} -otxt"}}
+{"voice": {"tts_cmd": "my-tts --out {output}",
+           "stt_cmd": "my-stt --in {input}"}}
 ```
 
 `aralto.voice.available()` reports what is missing before a conversation needs
