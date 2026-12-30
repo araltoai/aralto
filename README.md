@@ -2,6 +2,8 @@
 
 # ARALTO
 
+![License: All rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-black)
+
 A personal assistant that runs on your own machine or on a VPS, on Linux or
 Windows. One memory, several models, and the option to make them argue before
 it answers.
@@ -16,7 +18,7 @@ in one place:
   runs a command;
 * **channels** — a CLI and a local HTTP page — on top of the same assistant.
 
-This repository is the **open-source base** of ARALTO: a clean, self-contained
+This repository is the public, **source-available** base of ARALTO: a clean, self-contained
 implementation, not a copy of anyone's personal setup. The demo runs on offline
 mock providers, so the whole flow is visible with no model and no key.
 
@@ -325,4 +327,8 @@ for Python 3.10, 3.11 and 3.12.
 
 ## License
 
-MIT. See `LICENSE`.
+Source-available — all rights reserved. Copyright (c) 2026 Nicolas Conselho
+dos Santos. The code is published for viewing only: copying, modifying,
+distributing, selling or using it commercially, in whole or in part, requires
+the author's prior written permission. "ARALTO" and "ARALTΩ" are trademarks of
+the author. See [`LICENSE`](LICENSE).
