@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo.png" alt="ARALTO" width="220"></p>
+<p align="center"><img src="assets/banner.png" alt="ARALTO" width="100%"></p>
 
 # ARALTO
 
