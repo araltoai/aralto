@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="ARALTO" width="220"></p>
+
 # ARALTO
 
 A personal assistant that runs on your own machine or on a VPS, on Linux or
@@ -110,6 +112,35 @@ What is different on Windows, and why:
 
 The test suite is the same on both platforms and needs no model, no network and
 no platform-specific command: `echo` is the only external program it uses.
+
+## ARALTO in daily use
+
+The base above is what this repository contains. The author's own ARALTO runs
+on a Linux PC and adds a few pieces on top of it. They are described here, not
+published, and each one was tested before being listed:
+
+* **Brain:** NVIDIA's Nemotron 3 Ultra through the free NVIDIA API, answering
+  in about one second in Portuguese. If it fails, Nemotron 3 Nano Omni takes
+  over, and a local model is the last fallback.
+* **Internet search with tool calling:** the model itself decides when to
+  search the web, search the news or read a page, and answers from the
+  results.
+* **Handing off code work:** coding and machine tasks are passed to a separate
+  programmer agent through a WhatsApp bridge, and its answer comes back in the
+  same chat.
+* **Web app for the iPhone:** full screen, respects the notch and the home bar
+  (safe areas), Portuguese interface, sign-up closed to anyone but the owner.
+* **Attachments:** photos from the camera or gallery, PDFs and text files.
+  Images are read by Nemotron VL, with other free vision models as fallback.
+* **Voice notes:** recorded audio is transcribed with Whisper (via Groq) and
+  answered like a text message.
+
+## Roadmap
+
+Not ready yet, and not claimed as working:
+
+* live voice conversation (Gemini Live);
+* photos, audio and files sent through iMessage.
 
 ## How a message is answered
 

@@ -7,7 +7,9 @@
 <meta name="description" content="ARALTO is a small, open-source personal assistant: one memory, several models, a judge for hard decisions, and tools that act on your own machine.">
 <meta property="og:title" content="ARALTO">
 <meta property="og:description" content="One memory, several models, a judge for the hard questions. Runs on your machine.">
-<meta property="og:image" content="assets/screenshot-demo.png">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <style>
   :root {
     color-scheme: dark;
@@ -87,9 +89,10 @@
 
 <header>
   <div class="wrap">
-    <div class="brand">ARALTO</div>
+    <div class="brand" style="display:flex;align-items:center;gap:10px"><img src="assets/logo.png" alt="" width="34" height="34" style="border-radius:50%">ARALTO</div>
     <nav>
       <a href="#what">What it does</a>
+      <a href="#daily">Daily use</a>
       <a href="#how">How it works</a>
       <a href="#demo">Demo</a>
       <a href="#start">Quickstart</a>
@@ -99,6 +102,7 @@
 </header>
 
 <div class="wrap hero">
+  <img src="assets/logo.png" alt="ARALTO logo" width="150" height="150" style="border-radius:50%;display:block;margin-bottom:22px">
   <div class="eyebrow">Open-source base</div>
   <h1>One memory.<br>Several models.<br>A judge for the hard questions.</h1>
   <p class="lede">
@@ -170,6 +174,22 @@
         Standard library only: nothing to install.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="daily">
+  <div class="wrap">
+    <h2>ARALTO in daily use</h2>
+    <p class="sub">The base above is what the repository contains. The author's own ARALTO runs on a Linux PC and adds these pieces. They are described, not published, and each one was tested before being listed.</p>
+    <div class="grid">
+      <div class="card"><h3>Brain</h3><p>Nemotron 3 Ultra through the free NVIDIA API, about one second per answer. Nemotron 3 Nano Omni and a local model as fallbacks.</p></div>
+      <div class="card"><h3>Internet search</h3><p>Tool calling: the model decides when to search the web, search the news or read a page, then answers from the results.</p></div>
+      <div class="card"><h3>Hands off code work</h3><p>Coding and machine tasks go to a separate programmer agent through a WhatsApp bridge; the answer comes back in the same chat.</p></div>
+      <div class="card"><h3>iPhone web app</h3><p>Full screen, safe areas for the notch and home bar, Portuguese interface, sign-up closed.</p></div>
+      <div class="card"><h3>Photos and files</h3><p>Camera, gallery, PDF and text attachments. Images read by Nemotron VL, with free vision models as fallback.</p></div>
+      <div class="card"><h3>Voice notes</h3><p>Recorded audio transcribed with Whisper via Groq and answered like a message.</p></div>
+    </div>
+    <p class="note">Roadmap, not ready yet: live voice conversation (Gemini Live), and photos, audio and files sent through iMessage.</p>
   </div>
 </section>
 
