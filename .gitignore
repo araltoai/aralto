@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-journal
+*.egg-info/
+.venv/
+venv/
+/aralto.json
+.env
+.DS_Store
