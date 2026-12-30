@@ -17,6 +17,8 @@ import os
 import shutil
 import struct
 import subprocess
+import tempfile
+from pathlib import Path
 from dataclasses import dataclass
 
 from .config import Config
@@ -134,13 +136,14 @@ def frame(path: str, at: float = 1.0) -> str | None:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return None
-    out = os.path.join(os.path.dirname(path) or ".", f".aralto-frame-{os.getpid()}.png")
+    handle, out = tempfile.mkstemp(prefix="aralto-frame-", suffix=".png")
+    os.close(handle)
     try:
         subprocess.run([ffmpeg, "-y", "-ss", str(at), "-i", path, "-frames:v", "1", out],
                        capture_output=True, timeout=60)
     except subprocess.SubprocessError:
         return None
-    return out if os.path.exists(out) else None
+    return out if Path(out).exists() else None
 
 
 def describe(path: str, config: Config, vision: Provider | None = None) -> str:

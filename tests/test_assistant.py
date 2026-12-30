@@ -28,7 +28,8 @@ class AssistantTest(unittest.TestCase):
         self.assertEqual(len(answer.debate.positions), 3)
 
     def test_tool_route_executes_and_answers(self):
-        answer = self.assistant.ask("!uptime")
+        # a tool that behaves the same on Linux, macOS and Windows
+        answer = self.assistant.ask("!lembra que o deploy é sexta")
         self.assertEqual(answer.mode, "tools")
         self.assertTrue(answer.tool_calls)
         self.assertTrue(answer.tool_calls[0]["ok"])

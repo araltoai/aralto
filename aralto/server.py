@@ -10,11 +10,12 @@ from __future__ import annotations
 import json
 import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 from .assistant import Assistant
 from .config import Config
 
-WEB_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "web")
+WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
 def make_handler(config: Config) -> type[BaseHTTPRequestHandler]:
@@ -33,8 +34,8 @@ def make_handler(config: Config) -> type[BaseHTTPRequestHandler]:
 
         def do_GET(self) -> None:  # noqa: N802 (http.server naming)
             if self.path in ("/", "/index.html"):
-                path = os.path.join(WEB_DIR, "index.html")
-                if not os.path.exists(path):
+                path = WEB_DIR / "index.html"
+                if not path.exists():
                     self._json(404, {"error": "web/index.html is missing"})
                     return
                 with open(path, "rb") as fh:

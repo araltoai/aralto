@@ -153,6 +153,8 @@ _TOOL_WORDS = (
     ("memoria", "free -h"),
     ("quem sou", "whoami"),
     ("whoami", "whoami"),
+    ("echo", "echo aralto"),
+    ("sistema", "systeminfo"),
 )
 
 

@@ -48,7 +48,7 @@ def run(config) -> int:
     print(f"  judge: {answer.text}")
 
     _rule("4. the same assistant acting on the machine")
-    answer = assistant.ask("!disco")
+    answer = assistant.ask("!sistema" if os.name == "nt" else "!disco")
     print(f"route: {answer.mode} ({answer.reason})")
     for call in answer.tool_calls:
         print(f"  tool {call['tool']} -> ok={call['ok']}")

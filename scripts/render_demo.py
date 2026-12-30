@@ -9,20 +9,40 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+import tempfile
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
-FRAMES = "/tmp/aralto-frames"
+FRAMES = os.path.join(tempfile.mkdtemp(prefix="aralto-frames-"))
 W, H = 1280, 720
 BG = (13, 17, 23)
 BAR = (22, 27, 34)
 INK = (230, 237, 243)
 DIM = (139, 148, 158)
 ACCENT = (126, 231, 135)
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
-BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+FONT_CANDIDATES = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    "/usr/share/fonts/TTF/DejaVuSansMono.ttf",
+    "C:/Windows/Fonts/consola.ttf",
+)
+BOLD_CANDIDATES = (
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+    "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+    "C:/Windows/Fonts/consolab.ttf",
+)
+
+
+def _font(candidates: tuple[str, ...]) -> str:
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    raise SystemExit("no monospace font found; edit FONT_CANDIDATES in scripts/render_demo.py")
+
+
+FONT = _font(FONT_CANDIDATES)
+BOLD = _font(BOLD_CANDIDATES)
 
 
 def run(args: list[str], env: dict[str, str] | None = None) -> list[str]:

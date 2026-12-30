@@ -22,6 +22,7 @@ import shlex
 import subprocess
 import time
 import urllib.request
+from pathlib import Path
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Callable
@@ -30,6 +31,33 @@ from .config import Config
 from .memory import Memory
 
 MAX_OUTPUT = 4000
+
+
+def allowed(cmd: str, allow: list[str], case_insensitive: bool | None = None) -> bool:
+    """Is `cmd` covered by the allowlist?
+
+    A listed command matches on a word boundary, so `dir` allows `dir /b` but
+    never `dirty`. Windows compares case-insensitively.
+    """
+    if case_insensitive is None:
+        case_insensitive = os.name == "nt"
+    text = cmd.strip()
+    if case_insensitive:
+        text = text.lower()
+    for item in allow:
+        candidate = item.strip()
+        if case_insensitive:
+            candidate = candidate.lower()
+        if text == candidate or text.startswith(candidate + " "):
+            return True
+    return False
+
+
+def split_command(cmd: str) -> list[str] | str:
+    """POSIX gets argv (no shell); Windows needs cmd.exe for builtins like dir/ver."""
+    if os.name == "nt":
+        return cmd
+    return shlex.split(cmd)
 
 
 @dataclass
@@ -137,13 +165,13 @@ class Tools:
 
     # --- tools -------------------------------------------------------------
     def shell(self, cmd: str) -> ToolResult:
-        allowed = [a for a in self.config.shell_allow if cmd.strip().startswith(a)]
-        if not allowed:
+        if not allowed(cmd, self.config.shell_allow):
             return ToolResult(False, f"refused: {cmd!r} is not on shell_allow "
                                      f"({', '.join(self.config.shell_allow)})")
         try:
-            done = subprocess.run(shlex.split(cmd), capture_output=True, text=True,
-                                  timeout=self.config.shell_timeout)
+            done = subprocess.run(split_command(cmd), capture_output=True, text=True,
+                                  timeout=self.config.shell_timeout,
+                                  shell=os.name == "nt")
         except subprocess.TimeoutExpired:
             return ToolResult(False, f"timeout after {self.config.shell_timeout}s: {cmd}")
         except FileNotFoundError as exc:
@@ -178,13 +206,13 @@ class Tools:
 
     def calendar_today(self) -> list[str]:
         """Read today's VEVENTs from the configured .ics file (no dependencies)."""
-        path = os.path.expanduser(self.config.calendar_ics)
-        if not os.path.exists(path):
+        path = Path(self.config.calendar_ics).expanduser()
+        if not path.exists():
             return []
         today = datetime.now().strftime("%Y%m%d")
         out: list[str] = []
         summary = ""
-        with open(path, encoding="utf-8", errors="replace") as fh:
+        with path.open(encoding="utf-8", errors="replace") as fh:
             for raw in fh:
                 line = raw.strip()
                 if line.startswith("SUMMARY:"):
@@ -210,16 +238,17 @@ class Tools:
             return ToolResult(False, f"home bridge error: {exc}")
 
     def read_file(self, path: str) -> ToolResult:
-        root = os.path.realpath(self.config.workspace_dir)
-        target = os.path.realpath(os.path.expanduser(path))
-        if os.path.commonpath([root, target]) != root:
+        root = Path(self.config.workspace_dir).expanduser().resolve()
+        target = Path(path).expanduser().resolve()
+        try:
+            target.relative_to(root)
+        except ValueError:
             return ToolResult(False, f"refused: {path!r} is outside the workspace")
-        if not os.path.isfile(target):
+        if not target.is_file():
             return ToolResult(False, f"not a file: {path}")
-        if os.path.getsize(target) > 1_000_000:
+        if target.stat().st_size > 1_000_000:
             return ToolResult(False, "refused: file larger than 1 MB")
-        with open(target, encoding="utf-8", errors="replace") as fh:
-            return ToolResult(True, _clip(fh.read()))
+        return ToolResult(True, _clip(target.read_text(encoding="utf-8", errors="replace")))
 
     def phone(self, action: str) -> ToolResult:
         commands = {

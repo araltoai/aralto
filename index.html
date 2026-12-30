@@ -122,7 +122,7 @@
 <section id="what">
   <div class="wrap">
     <h2>What it does</h2>
-    <p class="sub">Eight pieces, one process, no framework to learn.</p>
+    <p class="sub">Nine pieces, one process, no framework to learn.</p>
     <div class="grid">
       <div class="card">
         <h3>One memory</h3>
@@ -157,6 +157,12 @@
       <div class="card">
         <h3>Two channels, one assistant</h3>
         <p>A CLI and a local HTTP page with a chat box. Both write to the same memory.</p>
+      </div>
+      <div class="card">
+        <h3>Linux and Windows</h3>
+        <p>Same code, same tests. The shell allowlist defaults per platform, paths come
+        from <code>pathlib</code> and <code>tempfile</code>, and CI runs the suite on
+        ubuntu-latest and windows-latest.</p>
       </div>
       <div class="card">
         <h3>No keys in the repo</h3>
@@ -194,8 +200,8 @@
         <figcaption>Memory, routing, a debate with a judge, a tool call, subagents, and the test suite.</figcaption>
       </figure>
       <figure>
-        <img src="assets/screenshot-tests.png" alt="ARALTO test suite output: 38 tests, OK">
-        <figcaption>38 tests, no network, no model.</figcaption>
+        <img src="assets/screenshot-tests.png" alt="ARALTO test suite output: 45 tests, OK">
+        <figcaption>45 tests, no network, no model — Linux and Windows.</figcaption>
       </figure>
     </div>
   </div>
@@ -204,7 +210,7 @@
 <section id="start">
   <div class="wrap">
     <h2>Quickstart</h2>
-    <p class="sub">Python 3.10 or newer. Nothing else.</p>
+    <p class="sub">Python 3.10 or newer, on Linux, macOS or Windows. Nothing else.</p>
 <pre><span class="c"># clone and look around</span>
 git clone https://github.com/nicolasquestz/aralto
 cd aralto
@@ -215,7 +221,7 @@ cd aralto
 <span class="c"># talk to it</span>
 <span class="g">python3 -m aralto --offline chat</span>
 
-<span class="c"># the test suite</span>
+<span class="c"># the test suite (same on Windows, with py -3)</span>
 <span class="g">python3 -m unittest discover -s tests -t .</span>
 
 <span class="c"># point it at a real model: any OpenAI-compatible server</span>

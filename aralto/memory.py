@@ -18,6 +18,7 @@ import re
 import sqlite3
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Iterable
 
 SCHEMA = """
@@ -81,8 +82,8 @@ class Hit:
 class Memory:
     def __init__(self, path: str) -> None:
         self.path = path
-        os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
-        self.db = sqlite3.connect(path)
+        Path(path).expanduser().parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(str(Path(path).expanduser()))
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
         self.db.commit()

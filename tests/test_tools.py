@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 
 from aralto import config as config_mod
 from aralto.memory import Memory
-from aralto.tools import Tools, parse_tool_call, parse_when
+from aralto.tools import Tools, allowed, parse_tool_call, parse_when
 
 
 class ToolsTest(unittest.TestCase):
@@ -20,13 +20,25 @@ class ToolsTest(unittest.TestCase):
         self.memory.close()
 
     def test_allowlisted_command_runs(self):
-        result = self.tools.call("shell", {"cmd": "uptime"})
+        # echo exists on every platform the project supports
+        result = self.tools.call("shell", {"cmd": "echo aralto"})
         self.assertTrue(result.ok, result.output)
+        self.assertIn("aralto", result.output)
 
     def test_command_outside_allowlist_is_refused(self):
         result = self.tools.call("shell", {"cmd": "rm -rf /"})
         self.assertFalse(result.ok)
         self.assertIn("not on shell_allow", result.output)
+
+    def test_allowlist_matches_on_word_boundary(self):
+        self.assertTrue(allowed("dir /b", ["dir"], case_insensitive=True))
+        self.assertFalse(allowed("dirty", ["dir"], case_insensitive=True))
+        self.assertTrue(allowed("ls -la", ["ls"], case_insensitive=False))
+        self.assertFalse(allowed("lsof", ["ls"], case_insensitive=False))
+
+    def test_allowlist_is_case_insensitive_on_windows(self):
+        self.assertTrue(allowed("DIR C:\\", ["dir"], case_insensitive=True))
+        self.assertFalse(allowed("DIR C:\\", ["dir"], case_insensitive=False))
 
     def test_unknown_tool(self):
         self.assertFalse(self.tools.call("teleport", {}).ok)

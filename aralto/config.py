@@ -10,6 +10,22 @@ import os
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+# Commands the shell tool may run, per platform. These are the defaults; a
+# config file can replace the list, and anything not listed never runs.
+SHELL_ALLOW = {
+    "nt": ["dir", "where", "hostname", "systeminfo", "tasklist", "ver", "whoami", "echo"],
+    "posix": ["ls", "df", "uptime", "free", "date", "uname", "whoami", "echo"],
+}
+
+
+def is_windows() -> bool:
+    return os.name == "nt"
+
+
+def default_shell_allow() -> list[str]:
+    return list(SHELL_ALLOW["nt" if is_windows() else "posix"])
+
+
 DEFAULTS: dict[str, Any] = {
     "db_path": "~/.aralto/aralto.db",
     "workspace": "~",
@@ -26,7 +42,7 @@ DEFAULTS: dict[str, Any] = {
     "vision_provider": None,
     "debate_providers": ["alpha", "beta", "gamma"],
     # Tools. `shell_allow` is a hard allowlist: a command not listed here never runs.
-    "shell_allow": ["ls", "df", "uptime", "free", "date", "uname", "whoami", "systemctl status"],
+    "shell_allow": default_shell_allow(),
     "shell_timeout": 30,
     "home_api": None,          # e.g. "http://192.168.0.10:8081" for a local device bridge
     "calendar_ics": "~/.aralto/calendar.ics",

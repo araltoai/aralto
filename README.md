@@ -1,7 +1,8 @@
 # ARALTO
 
-A personal assistant that runs on your own machine or on a VPS. One memory, several models,
-and the option to make them argue before it answers.
+A personal assistant that runs on your own machine or on a VPS, on Linux or
+Windows. One memory, several models, and the option to make them argue before
+it answers.
 
 ARALTO is a small Python project (standard library only) that puts four things
 in one place:
@@ -38,14 +39,77 @@ route: debate (decision words (2))
 ```
 
 
-## Run it on a VPS
+## Linux / VPS
 
-ARALTO is plain Python with no dependencies, so it runs the same on any Linux VPS
-(Ubuntu, Debian and similar) as on a home computer. Copy the repository, point
-it at a model endpoint (a hosted API, or `llama.cpp`/Ollama on the same server),
-and start it as a service, for example with `systemd`. Keep the HTTP page on
-`127.0.0.1` and reach it through an SSH tunnel or a reverse proxy with HTTPS,
-so it is never open to the internet without protection.
+Plain Python with no dependencies, so it runs the same on a laptop and on any
+Linux VPS (Ubuntu, Debian and similar).
+
+```bash
+sudo apt install -y python3 git          # 3.10 or newer
+git clone https://github.com/nicolasquestz/aralto
+cd aralto
+python3 -m aralto --offline demo         # sanity check, no model needed
+```
+
+Point it at a model (a hosted API, or `llama.cpp`/`Ollama` on the same server)
+in `aralto.json`, then keep it running with a small `systemd` unit:
+
+```ini
+# /etc/systemd/system/aralto.service
+[Unit]
+Description=ARALTO
+After=network-online.target
+
+[Service]
+User=aralto
+WorkingDirectory=/home/aralto/aralto
+ExecStart=/usr/bin/python3 -m aralto serve --host 127.0.0.1 --port 8765
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Keep the HTTP page on `127.0.0.1` and reach it through an SSH tunnel or a
+reverse proxy with HTTPS, so it is never open to the internet without
+protection. Memory lives in `~/.aralto/aralto.db`; back that file up and you
+have backed up the assistant.
+
+## Windows
+
+ARALTO runs on Windows 10/11 with Python 3.10 or newer from
+[python.org](https://www.python.org/downloads/windows/) (tick "Add python.exe to
+PATH") or the Microsoft Store.
+
+```powershell
+py -3 --version
+git clone https://github.com/nicolasquestz/aralto
+cd aralto
+py -3 -m aralto --offline demo
+py -3 -m unittest discover -s tests -t .
+```
+
+What is different on Windows, and why:
+
+* **Shell allowlist.** The default is per platform, chosen at runtime: on
+  Windows it is `dir`, `where`, `hostname`, `systeminfo`, `tasklist`, `ver`,
+  `whoami`, `echo`; on Linux and macOS it is `ls`, `df`, `uptime`, `free`,
+  `date`, `uname`, `whoami`, `echo`. Anything not on the list is refused before
+  a process starts. Commands run through `cmd.exe` on Windows, so builtins like
+  `dir` and `ver` work.
+* **Paths** are built with `pathlib` and `tempfile`, so the database lands in
+  `%USERPROFILE%\.aralto\aralto.db` and nothing writes to a hard-coded `/tmp`.
+* **Optional tools stay optional**: `ffmpeg`, `ffprobe`, `pdftotext`, a whisper
+  build and the TTS/STT commands are used only if they are installed and
+  configured. `adb` (Android platform-tools on `PATH`) is needed only for the
+  `phone` tool.
+* **Running it in the background**: use Task Scheduler ("At log on", program
+  `py`, arguments `-3 -m aralto serve --host 127.0.0.1 --port 8765`,
+  start-in the repository folder), or a wrapper such as NSSM. Keep it on
+  `127.0.0.1` as on Linux.
+
+The test suite is the same on both platforms and needs no model, no network and
+no platform-specific command: `echo` is the only external program it uses.
 
 ## How a message is answered
 
@@ -76,7 +140,7 @@ tools, `?debate` and `?chat` for the other two.
 | Router | `aralto/router.py` | Picks chat, debate or tools from the message |
 | Debate | `aralto/debate.py` | N models answer, critique each other, a judge decides with `DECISION / ADOPTED / DROPPED` |
 | Memory | `aralto/memory.py` | SQLite + FTS5: messages per session, durable facts, events, `recall()` |
-| Tools | `aralto/tools.py` | shell (allowlist), remember/recall, reminders, agenda (.ics), home bridge, phone over adb, file read, email |
+| Tools | `aralto/tools.py` | shell (per-platform allowlist), remember/recall, reminders, agenda (.ics), home bridge, phone over adb, file read, email |
 | Media | `aralto/media.py` | photo, audio, video and documents to text: metadata, local tools, or a vision model |
 | Voice | `aralto/voice.py` | speech out and in through a local command you configure |
 | Subagents | `aralto/subagents.py` | the same assistant on separate sessions, run in parallel, then judged |
@@ -91,9 +155,16 @@ Python 3.10 or newer. No dependencies.
 git clone https://github.com/nicolasquestz/aralto
 cd aralto
 
-python3 -m aralto --offline demo          # walkthrough, no model needed
-python3 -m aralto --offline chat          # talk to it with mock providers
-python3 -m unittest discover -s tests -t .   # 38 tests
+python3 -m aralto --offline demo             # walkthrough, no model needed
+python3 -m aralto --offline chat             # talk to it with mock providers
+python3 -m unittest discover -s tests -t .   # 45 tests
+```
+
+On Windows, `py -3` takes the place of `python3`:
+
+```powershell
+py -3 -m aralto --offline demo
+py -3 -m unittest discover -s tests -t .
 ```
 
 ## Connect real models
@@ -154,7 +225,7 @@ CLI, which is what makes it *one* memory instead of one per chat.
 
 | Tool | Needs |
 | --- | --- |
-| `shell` | nothing; the allowlist is in the config |
+| `shell` | nothing; the allowlist is in the config and defaults per platform |
 | `remember`, `recall` | nothing |
 | `remind`, `agenda` | nothing; calendar reads a local `.ics` file |
 | `home` | `home_api`: a local HTTP bridge with `POST /switch {device, action}` |
@@ -205,10 +276,13 @@ the same process and shares the memory.
 python3 -m unittest discover -s tests -t .
 ```
 
-38 tests covering the router rules, the debate transcript, memory and FTS,
-the shell allowlist, reminders, path containment, media inspection, the tool
-loop and the subagent fan-out. They run with the offline providers, so they
-need no model and no network.
+45 tests covering the router rules, the debate transcript, memory and FTS,
+the shell allowlist (including its platform defaults and word-boundary
+matching), reminders, path containment, media inspection, the tool loop and the
+subagent fan-out. They run with the offline providers, so they need no model and
+no network, and the same suite passes on Linux and Windows: the workflow in
+`.github/workflows/tests.yml` runs it on `ubuntu-latest` and `windows-latest`
+for Python 3.10, 3.11 and 3.12.
 
 ## What this is not
 

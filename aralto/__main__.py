@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import sys
+from pathlib import Path
 
 from . import __version__
 from . import config as config_mod
@@ -185,9 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     config = config_mod.load(args.config)
     if args.offline:
         config = config_mod.offline(config)
-    if args.command in {"ask", "debate", "memory", "agenda", "agents"} and not os.path.isdir(
-            os.path.dirname(os.path.abspath(config.db_file))):
-        os.makedirs(os.path.dirname(os.path.abspath(config.db_file)), exist_ok=True)
+    Path(config.db_file).expanduser().parent.mkdir(parents=True, exist_ok=True)
     return args.func(config, args)
 
 
