@@ -50,7 +50,7 @@ Linux VPS (Ubuntu, Debian and similar).
 
 ```bash
 sudo apt install -y python3 git          # 3.10 or newer
-git clone https://github.com/nicolasquestz/aralto
+git clone https://github.com/araltoai/aralto
 cd aralto
 python3 -m aralto --offline demo         # sanity check, no model needed
 ```
@@ -87,7 +87,7 @@ PATH") or the Microsoft Store.
 
 ```powershell
 py -3 --version
-git clone https://github.com/nicolasquestz/aralto
+git clone https://github.com/araltoai/aralto
 cd aralto
 py -3 -m aralto --offline demo
 py -3 -m unittest discover -s tests -t .
@@ -184,7 +184,7 @@ tools, `?debate` and `?chat` for the other two.
 Python 3.10 or newer. No dependencies.
 
 ```bash
-git clone https://github.com/nicolasquestz/aralto
+git clone https://github.com/araltoai/aralto
 cd aralto
 
 python3 -m aralto --offline demo             # walkthrough, no model needed
