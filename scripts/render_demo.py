@@ -143,11 +143,11 @@ def main() -> int:
               + ["", "$ python3 -m aralto tools"] + tools[:6])
     index = 0
     for line_no in range(1, len(script) + 1):
-        frame = draw_screen(script[:line_no], "aralto", "github.com/nicolasquestz/aralto")
+        frame = draw_screen(script[:line_no], "aralto", "github.com/araltoai/aralto")
         for _ in range(3):
             frame.save(os.path.join(FRAMES, f"{index:04d}.png"))
             index += 1
-    final = draw_screen(script, "aralto", "github.com/nicolasquestz/aralto")
+    final = draw_screen(script, "aralto", "github.com/araltoai/aralto")
     for _ in range(20):
         final.save(os.path.join(FRAMES, f"{index:04d}.png"))
         index += 1
