@@ -182,14 +182,17 @@
     <h2>ARALTO in daily use</h2>
     <p class="sub">The base above is what the repository contains. The author's own ARALTO runs on a Linux PC and adds these pieces. They are described, not published, and each one was tested before being listed.</p>
     <div class="grid">
-      <div class="card"><h3>Brain</h3><p>Free AI models, about one second per answer, with automatic fallback to a second free model and then a local one.</p></div>
-      <div class="card"><h3>Internet search</h3><p>Tool calling: the model decides when to search the web, search the news or read a page, then answers from the results.</p></div>
-      <div class="card"><h3>Hands off code work</h3><p>Coding and machine tasks go to a separate programmer agent through a WhatsApp bridge; the answer comes back in the same chat.</p></div>
-      <div class="card"><h3>iPhone web app</h3><p>Full screen, safe areas for the notch and home bar, Portuguese interface, sign-up closed.</p></div>
-      <div class="card"><h3>Photos and files</h3><p>Camera, gallery, PDF and text attachments. Images read by a free image-reading model, with fallbacks.</p></div>
-      <div class="card"><h3>Voice notes</h3><p>Recorded audio goes through speech-to-text and is answered like a message.</p></div>
+      <div class="card"><h3>Pluggable brain</h3><p>The answering backend is picked per channel in a config file, with an optional fallback. Moving to another OpenAI-compatible API is one line.</p></div>
+      <div class="card"><h3>One intelligence</h3><p>Several agents work behind it, but every answer comes back in a single voice, with no agent names.</p></div>
+      <div class="card"><h3>Internet search</h3><p>Tool calling: it decides when to search the web, search the news or read a page, then answers from the results.</p></div>
+      <div class="card"><h3>Machine tasks</h3><p>Coding and PC tasks go to a separate programmer agent; the answer comes back in the same chat.</p></div>
+      <div class="card"><h3>iMessage</h3><p>Talk to it like any contact. Photos, PDFs and voice notes work there too. Other numbers get no answer.</p></div>
+      <div class="card"><h3>Readable replies</h3><p>Long answers arrive in a few bubbles, one paragraph or stanza each, with formatting marks cleaned up.</p></div>
+      <div class="card"><h3>Live voice calls</h3><p>Real-time conversation in Portuguese. Ask for a task mid-call: it says it is on it, keeps talking and tells you when it is done. Several tasks at once. Hangs up when you say &quot;tchau&quot; and returns to the chat.</p></div>
+      <div class="card"><h3>Connected apps</h3><p>Connects Gmail, Calendar, Drive and more when the owner asks. Reading needs no confirmation; sending, creating, changing or deleting waits for an explicit yes.</p></div>
+      <div class="card"><h3>iPhone web app</h3><p>Full screen, safe areas for the notch and home bar, interface fully in Portuguese, sign-up closed. Photos, PDFs and voice notes as attachments.</p></div>
     </div>
-    <p class="note">Roadmap, not ready yet: live voice conversation, and photos, audio and files sent through iMessage.</p>
+    <p class="note">Roadmap, not ready yet: delivering a voice-call task result to the chat when the call ended before the task finished.</p>
   </div>
 </section>
 

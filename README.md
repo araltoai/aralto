@@ -121,27 +121,40 @@ The base above is what this repository contains. The author's own ARALTO runs
 on a Linux PC and adds a few pieces on top of it. They are described here, not
 published, and each one was tested before being listed:
 
-* **Brain:** free AI models, answering in about one second in Portuguese,
-  with automatic fallback to a second free model and then a local one.
-* **Internet search with tool calling:** the model itself decides when to
-  search the web, search the news or read a page, and answers from the
-  results.
-* **Handing off code work:** coding and machine tasks are passed to a separate
-  programmer agent through a WhatsApp bridge, and its answer comes back in the
-  same chat.
+* **Pluggable brain:** the backend that answers is chosen in a config file,
+  per channel (iMessage or web), with an optional fallback. Switching to
+  another OpenAI-compatible API is a one-line change.
+* **One intelligence:** several agents work behind it, but every answer comes
+  back in a single voice, with no agent names or prefixes.
+* **Internet search with tool calling:** the assistant decides when to search
+  the web, search the news or read a page, and answers from the results.
+* **Machine tasks:** coding and PC tasks are handed to a separate programmer
+  agent, and the answer comes back in the same chat.
+* **iMessage:** the owner talks to ARALTO like any contact. Photos, PDFs and
+  voice notes work there too (voice notes are transcribed and answered as
+  text). Other numbers are not answered.
+* **Readable replies:** long answers are split into a few message bubbles, one
+  paragraph or stanza each, and chat formatting marks are cleaned up first.
+* **Live voice calls (Portuguese):** a real-time conversation on the phone.
+  When asked for a task mid-call, it says it is on it, keeps talking, and
+  tells you when the result is ready. Several tasks can run at once. It hangs
+  up when you say goodbye ("tchau", "falou", "até mais") and returns to the
+  chat.
+* **Connected apps:** when the owner asks, it connects apps such as Gmail,
+  Calendar and Drive. It reuses an account that is already connected, or sends
+  an authorization link, and only says an app is connected after checking.
+  Reading needs no confirmation; anything that sends, creates, changes or
+  deletes waits for the owner's explicit yes.
 * **Web app for the iPhone:** full screen, respects the notch and the home bar
-  (safe areas), Portuguese interface, sign-up closed to anyone but the owner.
-* **Attachments:** photos from the camera or gallery, PDFs and text files.
-  Images are read by a free image-reading model, with fallbacks.
-* **Voice notes:** recorded audio goes through speech-to-text and is
-  answered like a text message.
+  (safe areas), interface fully in Portuguese, sign-up closed to anyone but
+  the owner. Photos, PDFs, text files and voice notes can be attached.
 
 ## Roadmap
 
 Not ready yet, and not claimed as working:
 
-* live voice conversation;
-* photos, audio and files sent through iMessage.
+* delivering a voice-call task result to the chat when the call ended before
+  the task finished.
 
 ## How a message is answered
 
